@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linuxtube - Reproduciendo: Arch Linux</title>
+    <link rel="stylesheet" href="video.css">
+</head>
+<body>
+
+    <!-- Botón para volver al index -->
+    <header class="header">
+        <a href="../index.html" class="btn-linuxtube">🐧 Linuxtube</a>
+    </header>
+
+    <div class="contenedor-principal">
+        <!-- Sección del video -->
+        <div class="seccion-video">
+            <div class="video-wrapper">
+                <div class="video-border-lights">
+<video class="video-iframe" controls autoplay>
+    <source src="../video de prueba.mp4" type="video/mp4">
+</video>
+                </div>
+            </div>
+<div class="info-video">
+    <h1 class="titulo-video">🎯 Arch Linux - Muy personalizable</h1>
+    
+    <div class="descripcion-video">
+        <!-- ¿Qué es? -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">📌 ¿Qué es Arch Linux?</h2>
+            <p class="seccion-texto">Arch Linux es una distribución GNU/Linux <strong>minimalista, centrada en el usuario</strong> que sigue el modelo de lanzamiento continuo (rolling release). Ofrece las últimas versiones estables del software.</p>
+            <ul class="lista-datos">
+                <li><span class="lista-bold">📅 Año de creación:</span> 2002</li>
+                <li><span class="lista-bold">👤 Creador:</span> Judd Vinet (inspirado por CRUX)</li>
+                <li><span class="lista-bold">📦 Gestor de paquetes:</span> pacman (creado en C)</li>
+                <li><span class="lista-bold">🎯 Filosofía:</span> Simplicidad, modernidad, pragmatismo y centrado en el usuario</li>
+            </ul>
+        </div>
+
+        <!-- Características -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">⚡ Características principales</h2>
+            <ul class="lista-viñetas">
+                <li><strong>🔄 Rolling Release:</strong> Una sola instalación con actualizaciones continuas (recomendado actualizar cada semana)</li>
+                <li><strong>🧠 Enfoque KISS:</strong> "Keep It Simple, Stupid" — sin modificaciones innecesarias al software original</li>
+                <li><strong>📟 Sistema base mínimo:</strong> Solo línea de comandos. El usuario construye su sistema desde cero</li>
+                <li><strong>⚡ Gestor pacman:</strong> Ligero, rápido y potente (<code>sudo pacman -Syu</code> para actualizar)</li>
+                <li><strong>📦 Arch User Repository (AUR):</strong> Miles de scripts de la comunidad para instalar software adicional</li>
+                <li><strong>📚 Arch Wiki:</strong> Una de las mejores documentaciones del mundo Linux</li>
+            </ul>
+        </div>
+
+        <!-- ¿Para qué sirve? -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">🎯 ¿Para qué sirve?</h2>
+            <ul class="lista-viñetas">
+                <li><strong>📚 Aprendizaje avanzado de Linux</strong> — entender GNU/Linux desde dentro</li>
+                <li><strong>💻 Desarrollo y administración</strong> — ideal para DevOps y programadores</li>
+                <li><strong>🎨 Escritorio ultrapersonalizado</strong> — tu combinación exacta de herramientas</li>
+                <li><strong>🖥️ Servidores y estaciones de trabajo</strong> — versátil y eficiente</li>
+                <li><strong>🔬 Investigación y pruebas</strong> — accede a software nuevo casi inmediatamente</li>
+            </ul>
+        </div>
+
+        <!-- Ventajas en badges -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">💎 Ventajas</h2>
+            <div class="ventajas-grid">
+                <span class="ventaja-badge">🎮 Control total</span>
+                <span class="ventaja-badge">🔄 Software siempre actualizado</span>
+                <span class="ventaja-badge">📚 Excelente documentación (Wiki)</span>
+                <span class="ventaja-badge">🧠 Simplicidad en el diseño</span>
+                <span class="ventaja-badge">👥 Gran comunidad</span>
+                <span class="ventaja-badge">📦 AUR con miles de paquetes</span>
+                <span class="ventaja-badge">⚡ Rendimiento eficiente</span>
+                <span class="ventaja-badge">🔧 Personalización total</span>
+                <span class="ventaja-badge">💡 Aprendizaje profundo</span>
+                <span class="ventaja-badge">🚀 Sin bloatware</span>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+
+        <!-- Lista de reproducción -->
+        <div class="seccion-lista">
+            <h2 class="titulo-lista">🎬 Lista de Reproducción</h2>
+            <div class="lista-reproduccion" id="listaVideos"></div>
+        </div>
+    </div>
+
+    <script src="video.js"></script>
+</body>
+</html>

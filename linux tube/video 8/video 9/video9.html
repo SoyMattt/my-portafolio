@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linuxtube - Reproduciendo: Zorin OS</title>
+    <link rel="stylesheet" href="video.css">
+</head>
+<body>
+
+    <!-- Botón para volver al index -->
+    <header class="header">
+        <a href="../index.html" class="btn-linuxtube">🐧 Linuxtube</a>
+    </header>
+
+    <div class="contenedor-principal">
+        <!-- Sección del video -->
+        <div class="seccion-video">
+            <div class="video-wrapper">
+                <div class="video-border-lights">
+<video class="video-iframe" controls autoplay>
+    <source src="../video de prueba.mp4" type="video/mp4">
+</video>
+                </div>
+            </div>
+<div class="info-video">
+    <h1 class="titulo-video">🪟 Zorin OS - Diseñado para quienes vienen de Windows</h1>
+    
+    <div class="descripcion-video">
+        <!-- ¿Qué es? -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">📌 ¿Qué es Zorin OS?</h2>
+            <p class="seccion-texto">Zorin OS es una distribución GNU/Linux basada en Ubuntu, diseñada específicamente para ser <strong>familiar, intuitiva y accesible</strong> para usuarios que migran desde Windows o macOS.</p>
+            <ul class="lista-datos">
+                <li><span class="lista-bold">📅 Año de creación:</span> 2009</li>
+                <li><span class="lista-bold">🏢 Desarrollado por:</span> Zorin Group (hermanos Artyom y Kyrill Zorin)</li>
+                <li><span class="lista-bold">🎯 Objetivo:</span> Demostrar que Linux puede ser tan fácil como Windows o macOS</li>
+                <li><span class="lista-bold">🔧 Basado en:</span> Ubuntu LTS (soporte hasta 2029)</li>
+            </ul>
+        </div>
+
+        <!-- Características -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">⚡ Características principales</h2>
+            <ul class="lista-viñetas">
+                <li><strong>🎨 Layout Changer (Zorin Appearance):</strong> Cambia la apariencia a Windows 7/10/11, macOS o GNOME con un clic</li>
+                <li><strong>📱 Zorin Connect:</strong> Sincroniza el móvil Android: notificaciones, archivos, control remoto</li>
+                <li><strong>🍷 Soporte para apps de Windows:</strong> Incluye Wine y PlayOnLinux preconfigurados</li>
+                <li><strong>📦 Zorin Software:</strong> Tienda de aplicaciones con Flatpak, Snap y .deb</li>
+                <li><strong>🎨 Zorin Desktop:</strong> Entorno basado en GNOME modificado para ser rápido y familiar</li>
+                <li><strong>🔄 Múltiples ediciones:</strong> Core (gratis), Lite (gratis/Xfce), Pro (pago) y Education (escuelas)</li>
+                <li><strong>⚡ Bajo consumo (Lite):</strong> Funciona en equipos con 512MB - 1GB RAM</li>
+            </ul>
+        </div>
+
+        <!-- ¿Para qué sirve? -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">🎯 ¿Para qué sirve?</h2>
+            <ul class="lista-viñetas">
+                <li><strong>🪟 Migración desde Windows</strong> — interfaz idéntica sin curva de aprendizaje</li>
+                <li><strong>🏠 Uso doméstico y oficina</strong> — navegación, ofimática, multimedia y redes sociales</li>
+                <li><strong>🔄 Revivir ordenadores viejos</strong> — Zorin OS Lite revive PCs de hace 15 años</li>
+                <li><strong>📚 Entornos educativos</strong> — edición Education con apps preinstaladas</li>
+                <li><strong>💻 Estaciones de trabajo ligeras</strong> — programación, diseño gráfico y edición de audio</li>
+                <li><strong>🎬 Centro multimedia doméstico</strong> — Kodi, VLC, Netflix y YouTube sin problemas</li>
+                <li><strong>🏢 Pequeñas empresas</strong> — alternativa económica a Windows</li>
+            </ul>
+        </div>
+
+        <!-- Ventajas en badges -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">💎 Ventajas</h2>
+            <div class="ventajas-grid">
+                <span class="ventaja-badge">📚 Curva de aprendizaje casi nula</span>
+                <span class="ventaja-badge">🏆 Muy estable y segura</span>
+                <span class="ventaja-badge">🔄 Funciona en hardware antiguo y moderno</span>
+                <span class="ventaja-badge">📱 Zorin Connect y Appearance únicos</span>
+                <span class="ventaja-badge">💰 Gratuito (Core y Lite)</span>
+                <span class="ventaja-badge">🍷 Compatible con apps Windows</span>
+                <span class="ventaja-badge">👥 Buena comunidad y documentación</span>
+                <span class="ventaja-badge">🎨 Estética cuidada y profesional</span>
+                <span class="ventaja-badge">🔧 Basado en Ubuntu LTS</span>
+                <span class="ventaja-badge">⚡ Ligero y rápido</span>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+
+        <!-- Lista de reproducción -->
+        <div class="seccion-lista">
+            <h2 class="titulo-lista">🎬 Lista de Reproducción</h2>
+            <div class="lista-reproduccion" id="listaVideos"></div>
+        </div>
+    </div>
+
+    <script src="video.js"></script>
+</body>
+</html>

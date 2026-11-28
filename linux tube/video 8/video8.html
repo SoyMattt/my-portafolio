@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linuxtube - Reproduciendo: Kali Linux</title>
+    <link rel="stylesheet" href="video.css">
+</head>
+<body>
+
+    <!-- Botón para volver al index -->
+    <header class="header">
+        <a href="../index.html" class="btn-linuxtube">🐧 Linuxtube</a>
+    </header>
+
+    <div class="contenedor-principal">
+        <!-- Sección del video -->
+        <div class="seccion-video">
+            <div class="video-wrapper">
+                <div class="video-border-lights">
+<video class="video-iframe" controls autoplay>
+    <source src="../video de prueba.mp4" type="video/mp4">
+</video>
+                </div>
+            </div>
+<div class="info-video">
+    <h1 class="titulo-video">🔒 Kali Linux - Especializado en seguridad informática</h1>
+    
+    <div class="descripcion-video">
+        <!-- ¿Qué es? -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">📌 ¿Qué es Kali Linux?</h2>
+            <p class="seccion-texto">Kali Linux es una distribución GNU/Linux de código abierto, especializada en <strong>seguridad informática, pruebas de penetración (pentesting), análisis forense digital e ingeniería inversa</strong>. Está basada en Debian.</p>
+            <ul class="lista-datos">
+                <li><span class="lista-bold">📅 Año de creación:</span> 2013 (sucesor de BackTrack Linux, 2006)</li>
+                <li><span class="lista-bold">🏢 Desarrollado por:</span> Offensive Security (OffSec)</li>
+                <li><span class="lista-bold">🛠️ Herramientas incluidas:</span> Más de 600 herramientas preinstaladas</li>
+                <li><span class="lista-bold">🎯 Enfoque:</span> Hacking ético y ciberseguridad profesional</li>
+            </ul>
+        </div>
+
+        <!-- Características -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">⚡ Características principales</h2>
+            <ul class="lista-viñetas">
+                <li><strong>🛠️ 600+ herramientas:</strong> Nmap, Metasploit, Wireshark, Burp Suite, John the Ripper, Hydra, sqlmap, Aircrack-ng</li>
+                <li><strong>💿 Modo Live y persistencia:</strong> Ejecuta desde USB sin instalar y guarda cambios</li>
+                <li><strong>🖥️ Multiplataforma:</strong> VirtualBox, VMware, Docker, Raspberry Pi, AWS, Azure, WSL y Android (NetHunter)</li>
+                <li><strong>🔧 Kernel personalizado:</strong> Incluye parches para inyección de paquetes WiFi</li>
+                <li><strong>🛡️ Servicios deshabilitados:</strong> Por defecto, servicios de red apagados por seguridad</li>
+                <li><strong>🔄 Rolling release:</strong> Actualizaciones continuas sin reinstalar</li>
+                <li><strong>🎨 Ediciones especiales:</strong> Kali Purple (defensa), NetHunter (Android), Undercover (modo Windows)</li>
+            </ul>
+        </div>
+
+        <!-- ¿Para qué sirve? -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">🎯 ¿Para qué sirve?</h2>
+            <ul class="lista-viñetas">
+                <li><strong>🔍 Pruebas de penetración (Pentesting)</strong> — simular ataques controlados para identificar vulnerabilidades</li>
+                <li><strong>🔬 Análisis forense digital</strong> — investigar incidentes de seguridad sin alterar evidencias</li>
+                <li><strong>🌐 Auditoría web y redes</strong> — probar firewalls, servidores y APIs</li>
+                <li><strong>⚙️ Ingeniería inversa y malware</strong> — analizar archivos maliciosos</li>
+                <li><strong>📚 Educación en ciberseguridad</strong> — preparación para certificaciones como OSCP</li>
+                <li><strong>🏆 Competencias CTF (Capture The Flag)</strong> — sistema estándar en competiciones</li>
+            </ul>
+        </div>
+
+        <!-- Ventajas en badges -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">💎 Ventajas</h2>
+            <div class="ventajas-grid">
+                <span class="ventaja-badge">🏆 Estándar de la industria</span>
+                <span class="ventaja-badge">⏱️ Ahorra tiempo y configuración</span>
+                <span class="ventaja-badge">💰 100% gratuito</span>
+                <span class="ventaja-badge">💿 Portable y seguro (Live USB)</span>
+                <span class="ventaja-badge">📡 Soporte para hardware WiFi</span>
+                <span class="ventaja-badge">📚 Excelente documentación</span>
+                <span class="ventaja-badge">👥 Comunidad masiva</span>
+                <span class="ventaja-badge">🔄 Actualizaciones continuas</span>
+                <span class="ventaja-badge">🎛️ Personalizable</span>
+                <span class="ventaja-badge">🔓 Código abierto</span>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+
+        <!-- Lista de reproducción -->
+        <div class="seccion-lista">
+            <h2 class="titulo-lista">🎬 Lista de Reproducción</h2>
+            <div class="lista-reproduccion" id="listaVideos"></div>
+        </div>
+    </div>
+
+    <script src="video.js"></script>
+</body>
+</html>

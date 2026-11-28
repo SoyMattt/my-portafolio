@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⋆｡°✩ generador de línea / cuadrado ✩°｡⋆</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', 'Segoe UI', monospace;
+        }
+
+        body {
+            background: #0b0d10;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .tarjeta-neon {
+            background: #14171c;
+            max-width: 720px;
+            width: 100%;
+            padding: 2.5rem 2rem;
+            border-radius: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 0 1px #2a2f38 inset, 0 0 15px #4b6e8c33;
+            backdrop-filter: blur(2px);
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #d3e9ff;
+            text-shadow: 0 0 6px #2f80ed, 0 2px 0 #0f1a24;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        h1 span {
+            font-size: 2rem;
+            background: #1e2630;
+            padding: 0.2rem 0.8rem;
+            border-radius: 3rem;
+            box-shadow: inset 0 2px 5px #030405;
+            color: #b3e0ff;
+        }
+
+        .descrip {
+            color: #9aaec9;
+            font-size: 1.1rem;
+            margin-bottom: 2.2rem;
+            border-left: 4px solid #2f80ed;
+            padding-left: 1.2rem;
+            background: #1a1f27;
+            border-radius: 0 1rem 1rem 0;
+            line-height: 1.5;
+            box-shadow: -2px 4px 8px #03040540;
+        }
+
+        .panel-input {
+            background: #1c212a;
+            border-radius: 2rem;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid #314153;
+            box-shadow: inset 0 1px 4px #0a0c0f, 0 10px 20px -10px #010101;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .campo label {
+            color: #b7cdff;
+            font-weight: 500;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .campo label i {
+            color: #2f80ed;
+            font-style: normal;
+            font-size: 1.4rem;
+        }
+
+        .campo input {
+            background: #0f131a;
+            border: 2px solid #2b384b;
+            padding: 1rem 1.5rem;
+            border-radius: 3rem;
+            font-size: 1.3rem;
+            color: #e2f0ff;
+            outline: none;
+            transition: all 0.15s;
+            font-family: 'Fira Code', monospace;
+            box-shadow: inset 0 3px 8px #030405;
+        }
+        .campo input:focus {
+            border-color: #3d9eff;
+            box-shadow: 0 0 12px #1e63b3, inset 0 2px 6px black;
+        }
+        .campo input::placeholder {
+            color: #3d4e66;
+            font-size: 1rem;
+        }
+
+        .botonera {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1rem 0 0.5rem;
+        }
+
+        button {
+            background: #262f3d;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ebf5ff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #0f1319, 0 10px 15px -5px #010101;
+            transition: 0.08s linear;
+            border: 1px solid #415670;
+            flex: 1 1 auto;
+        }
+        button:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #0f1319, 0 5px 12px black;
+        }
+        .btn-primario {
+            background: #1e4976;
+            border-color: #70b0ff;
+            text-shadow: 0 1px 0 #09263f;
+        }
+        .btn-secundario {
+            background: #2a2f3b;
+        }
+        .btn-secundario:hover {
+            background: #34495e;
+        }
+
+        .resultado-caja {
+            background: #11161f;
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+            border: 1px solid #2a3950;
+            box-shadow: inset 0 0 20px #030405, 0 8px 18px black;
+        }
+
+        .seccion {
+            margin-bottom: 2rem;
+        }
+        .seccion h3 {
+            color: #b3d6ff;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px dashed #315577;
+            padding-bottom: 0.4rem;
+            display: inline-block;
+        }
+
+        .bloque-linea, .bloque-cuadrado {
+            background: #0d121b;
+            border-radius: 1.5rem;
+            padding: 1.5rem 1.2rem;
+            border: 1px solid #26344a;
+            overflow-x: auto;
+            word-break: break-all;
+            white-space: pre-wrap;
+            font-size: 1.6rem;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-weight: 500;
+            color: #f0f9ff;
+            text-shadow: 0 0 5px #3d8bff;
+            line-height: 1.6;
+            box-shadow: inset 0 0 30px #010101;
+            min-height: 5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .bloque-cuadrado {
+            font-family: 'Fira Code', monospace;
+            font-size: 2rem;
+            line-height: 1.4;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tag-empty {
+            color: #4b5f7a;
+            font-style: italic;
+            font-size: 1.2rem;
+            text-shadow: none;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            color: #4d688b;
+            font-size: 0.9rem;
+            border-top: 1px dashed #253040;
+            padding-top: 1rem;
+        }
+        .footer-info span {
+            background: #1f2835;
+            padding: 0.2rem 1rem;
+            border-radius: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="tarjeta-neon">
+        <h1>
+            <span>◈</span> generador gráfico 
+            <span style="font-size:1.8rem;">⬚</span>
+        </h1>
+        <div class="descrip">
+            » un carácter · un número · dos formas «<br>
+            línea horizontal & cuadrado perfecto
+        </div>
+
+        <div class="panel-input">
+            <div class="campo">
+                <label><i>⎛</i> carácter (char)</label>
+                <input type="text" id="charInput" maxlength="1" placeholder="ej:  #  @  %  X" value="@">
+            </div>
+            <div class="campo">
+                <label><i>⎝</i> número entero</label>
+                <input type="number" id="numInput" min="0" max="32" value="5" step="1" placeholder="0 - 32">
+            </div>
+
+            <div class="botonera">
+                <button class="btn-primario" id="generarBtn">✨ generar línea / cuadrado</button>
+                <button class="btn-secundario" id="limpiarBtn">⌫ limpiar</button>
+            </div>
+            <div style="font-size:0.9rem; color:#3f618a; text-align:center; margin-top:0.5rem;">
+                el cuadrado imprime el carácter <strong>(n x n)</strong> · si n=0 sólo fondo
+            </div>
+        </div>
+
+        <div class="resultado-caja">
+            <div class="seccion">
+                <h3>─  línea  ─</h3>
+                <div class="bloque-linea" id="lineaDisplay">
+                    <span class="tag-empty">⌀ esperando datos...</span>
+                </div>
+            </div>
+            <div class="seccion">
+                <h3>▦  cuadrado  ▦</h3>
+                <div class="bloque-cuadrado" id="cuadradoDisplay">
+                    <span class="tag-empty">⌀ esperando datos...</span>
+                </div>
+            </div>
+            <div class="footer-info">
+                <span>char + int</span>
+                <span>diseño negro · modo pro</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---- elementos del DOM ----
+            const charInput = document.getElementById('charInput');
+            const numInput = document.getElementById('numInput');
+            const generarBtn = document.getElementById('generarBtn');
+            const limpiarBtn = document.getElementById('limpiarBtn');
+            const lineaDisplay = document.getElementById('lineaDisplay');
+            const cuadradoDisplay = document.getElementById('cuadradoDisplay');
+
+            // ---- estado default ----
+            charInput.value = '@';
+            numInput.value = 5;
+
+            // ---- función principal de render (bucle clásico for) ----
+            function imprimirCaracteres() {
+                // obtener y validar char
+                let charRaw = charInput.value;
+                let char = (charRaw && charRaw.length > 0) ? charRaw[0] : '';   // tomar primer carácter si existe
+
+                // obtener número entero (parseo base 10)
+                let num = parseInt(numInput.value, 10);
+
+                // manejo de NaN o negativo -> se trata como 0 (vacío)
+                if (isNaN(num) || num < 0) {
+                    num = 0;
+                    numInput.value = 0;   // para reflejar en el campo que se usará 0
+                }
+
+                // si no hay carácter válido (cadena vacía) mostramos placeholder y limpiamos resultados
+                if (char === '') {
+                    lineaDisplay.innerHTML = '<span class="tag-empty">⟅ introduce un carácter ⟆</span>';
+                    cuadradoDisplay.innerHTML = '<span class="tag-empty">⟅ falta el carácter ⟆</span>';
+                    return;
+                }
+
+                // -------- generar línea (bucle simple) ----------
+                let lineaStr = '';
+                // bucle para concatenar el caracter n veces
+                for (let i = 0; i < num; i++) {
+                    lineaStr += char;
+                }
+                // si num es 0, linea vacía → mostrar marcador especial
+                if (lineaStr === '') {
+                    lineaDisplay.innerHTML = '<span class="tag-empty">⌀ línea vacía (n = 0)</span>';
+                } else {
+                    lineaDisplay.textContent = lineaStr;   // texto puro sin HTML para que se vea exacto
+                }
+
+                // -------- generar cuadrado (n x n) usando bucle anidado ----------
+                if (num === 0) {
+                    cuadradoDisplay.innerHTML = '<span class="tag-empty">⌀ cuadrado vacío (n = 0)</span>';
+                } else {
+                    let cuadradoStr = '';
+                    // bucle externo: filas
+                    for (let fila = 0; fila < num; fila++) {
+                        // bucle interno: columnas
+                        for (let col = 0; col < num; col++) {
+                            cuadradoStr += char;
+                        }
+                        // añadir salto de línea después de cada fila, excepto la última
+                        if (fila < num - 1) {
+                            cuadradoStr += '\n';
+                        }
+                    }
+                    // mostrar con respeto al salto de línea (usamos innerText o texto plano)
+                    // para que los \n se vean, usamos elemento pre style pero podemos usar white-space: pre-wrap; ya está en .bloque-cuadrado
+                    cuadradoDisplay.textContent = cuadradoStr;   // respeta los saltos de línea
+                }
+
+                // ---- pequeño detalle: si el número excede 32, se ve raro pero no bloqueamos; 
+                // el input tiene max=32 para sugerencia pero no es restrictivo al 100% si se edita html.
+                // si el usuario pone número > 32, igual se imprime, pero se verá enorme, es decisión.
+                // lo dejamos así (profesional, sin cortapisas duras)
+            }
+
+            // ---- función para limpiar displays (manteniendo inputs?) según requerimiento: "limpia" solo salidas, pero podemos dejarlo en blanco elegante
+            function limpiarResultados() {
+                // según diseño: limpiar las salidas a mensaje neutral
+                lineaDisplay.innerHTML = '<span class="tag-empty">⌀ esperando datos...</span>';
+                cuadradoDisplay.innerHTML = '<span class="tag-empty">⌀ esperando datos...</span>';
+                // también se pueden resetear los campos? el botón dice limpiar, pero no especifica si borra inputs.
+                // voy a mantener los inputs con su valor actual, sólo reinicio visualización.
+                // sin embargo, para mejor experiencia, opcionalmente podemos poner valores por defecto vacíos?
+                // pero sería mezclar. lo usual: limpiar sólo salidas. los textos persisten.
+                // añadimos un pequeño toque: si quieres limpiar todo, pues no es el objetivo del botón.
+                // el cliente dijo "limpiar" puede interpretarse, pero dejamos sólo la representación.
+                // aunque si el usuario quiere reset a cero, puede usar el input number.
+            }
+
+            // ---- evento generar ----
+            generarBtn.addEventListener('click', function() {
+                imprimirCaracteres();
+            });
+
+            // ---- evento limpiar (solo salidas) ----
+            limpiarBtn.addEventListener('click', function() {
+                limpiarResultados();
+            });
+
+            // ---- opcional: permitir generar con Enter (en cualquier input) ----
+            [charInput, numInput].forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        imprimirCaracteres();
+                    }
+                });
+            });
+
+            // ---- ejecutar al inicio para mostrar demo (con @ y 5) ----
+            imprimirCaracteres();
+
+            // ---- validación extra: forzar que charInput nunca tenga más de 1 char ----
+            charInput.addEventListener('input', function() {
+                if (this.value.length > 1) {
+                    this.value = this.value.charAt(0);  // recortar a primer carácter
+                }
+            });
+
+            // ---- también cuando pierde foco, garantizar que si está vacío se ponga algo? 
+            // No es necesario, pero podemos poner un marcador por si acaso. 
+            // Mejor mantener la libertad de que el usuario deje vacío y muestre advertencia (ya manejado)
+        })();
+    </script>
+</body>
+</html>

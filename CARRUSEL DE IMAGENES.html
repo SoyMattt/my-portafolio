@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrusel de Imágenes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .carrusel-container {
+            position: relative;
+            width: 80%;
+            max-width: 600px;
+            margin: 20px auto;
+            overflow: hidden;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+        }
+        .carrusel-slide {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .carrusel-slide img {
+            width: 100%;
+            flex-shrink: 0;
+        }
+        .controls {
+            margin-top: 10px;
+        }
+        .controls button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        input[type="file"] {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Carrusel de Imágenes</h1>
+
+    <!-- Carrusel -->
+    <div class="carrusel-container">
+        <div class="carrusel-slide" id="carruselSlide">
+            <!-- Las imágenes se insertarán aquí dinámicamente -->
+        </div>
+    </div>
+
+    <!-- Controles del carrusel -->
+    <div class="controls">
+        <button onclick="prevImage()">Anterior</button>
+        <button onclick="nextImage()">Siguiente</button>
+    </div>
+
+    <!-- Interfaz para subir imágenes -->
+    <input type="file" id="imageInput" multiple accept="image/*">
+    
+    <script>
+        const carruselSlide = document.getElementById('carruselSlide');
+        const imageInput = document.getElementById('imageInput');
+        let images = [];
+        let currentIndex = 0;
+
+        // Función para actualizar el carrusel
+        function updateCarousel() {
+            if (images.length === 0) return;
+            carruselSlide.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        // Función para avanzar
+        function nextImage() {
+            if (images.length === 0) return;
+            currentIndex = (currentIndex + 1) % images.length;
+            updateCarousel();
+        }
+
+        // Función para retroceder
+        function prevImage() {
+            if (images.length === 0) return;
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            updateCarousel();
+        }
+
+        // Función para cargar imágenes desde el input
+        imageInput.addEventListener('change', (event) => {
+            const files = Array.from(event.target.files);
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    carruselSlide.appendChild(img);
+                    images.push(img);
+                    updateCarousel();
+                }
+                reader.readAsDataURL(file);
+            });
+        });
+    </script>
+</body>
+</html>

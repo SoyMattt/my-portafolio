@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linuxtube - Reproduciendo: openSUSE</title>
+    <link rel="stylesheet" href="video.css">
+</head>
+<body>
+
+    <!-- Botón para volver al index -->
+    <header class="header">
+        <a href="../index.html" class="btn-linuxtube">🐧 Linuxtube</a>
+    </header>
+
+    <div class="contenedor-principal">
+        <!-- Sección del video -->
+        <div class="seccion-video">
+            <div class="video-wrapper">
+                <div class="video-border-lights">
+<video class="video-iframe" controls autoplay>
+    <source src="../video de prueba.mp4" type="video/mp4">
+</video>
+                </div>
+            </div>
+<div class="info-video">
+    <h1 class="titulo-video">🟢 openSUSE - Orientado a usuarios y empresas</h1>
+    
+    <div class="descripcion-video">
+        <!-- ¿Qué es? -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">📌 ¿Qué es openSUSE?</h2>
+            <p class="seccion-texto">openSUSE es una distribución GNU/Linux de propósito general, <strong>estable, fácil de usar y completa</strong>, que sirve como base para SUSE Linux Enterprise.</p>
+            <ul class="lista-datos">
+                <li><span class="lista-bold">📅 Año de creación:</span> 2004 (como proyecto de código abierto)</li>
+                <li><span class="lista-bold">🏢 Auspiciado por:</span> Proyecto openSUSE / SUSE</li>
+                <li><span class="lista-bold">🔄 Dos versiones:</span> Leap (estable) y Tumbleweed (rolling release)</li>
+                <li><span class="lista-bold">🛠️ Herramienta estrella:</span> YaST (Centro de control)</li>
+            </ul>
+        </div>
+
+        <!-- Características -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">⚡ Características principales</h2>
+            <ul class="lista-viñetas">
+                <li><strong>🔄 Dos versiones:</strong> Leap (lanzamientos fijos, estables) y Tumbleweed (rolling release actualizada)</li>
+                <li><strong>⚙️ YaST:</strong> Centro de control gráfico para gestionar hardware, red, usuarios y particionado</li>
+                <li><strong>🔒 AppArmor:</strong> Herramienta de seguridad que protege el sistema de amenazas</li>
+                <li><strong>📦 Gestor ZYpp:</strong> Usa <code>zypper</code> (comandos) y YaST (gráfico) con potente gestión de dependencias</li>
+                <li><strong>🎨 Múltiples escritorios:</strong> KDE Plasma, GNOME, Xfce y opciones comunitarias</li>
+                <li><strong>🏗️ Open Build Service (OBS):</strong> Infraestructura para crear paquetes fácilmente</li>
+                <li><strong>💿 KIWI:</strong> Sistema para crear imágenes para hardware, virtualización y nube</li>
+            </ul>
+        </div>
+
+        <!-- ¿Para qué sirve? -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">🎯 ¿Para qué sirve?</h2>
+            <ul class="lista-viñetas">
+                <li><strong>🏠 Escritorio doméstico o profesional</strong> — trabajar, navegar y multimedia</li>
+                <li><strong>🖥️ Servidor o estación de trabajo</strong> — ideal para oficinas y servidores domésticos</li>
+                <li><strong>💻 Desarrollo con software moderno</strong> — Tumbleweed para últimas versiones</li>
+                <li><strong>🤖 Inteligencia Artificial</strong> — soporta despliegues de IA en el borde</li>
+                <li><strong>📚 Educación e investigación</strong> — usado en escuelas y universidades</li>
+                <li><strong>🎵 Producción multimedia y música</strong> — proyecto JackLab para DJs y músicos</li>
+            </ul>
+        </div>
+
+        <!-- Ventajas en badges -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">💎 Ventajas</h2>
+            <div class="ventajas-grid">
+                <span class="ventaja-badge">🏆 Estabilidad profesional (Leap)</span>
+                <span class="ventaja-badge">🔄 Flexibilidad de versiones</span>
+                <span class="ventaja-badge">⚙️ YaST fácil de usar</span>
+                <span class="ventaja-badge">🔒 AppArmor seguridad</span>
+                <span class="ventaja-badge">📦 OBS para empaquetado</span>
+                <span class="ventaja-badge">📚 Documentación oficial</span>
+                <span class="ventaja-badge">👥 Comunidad activa</span>
+                <span class="ventaja-badge">🔓 Código fuente accesible</span>
+                <span class="ventaja-badge">💻 Soporte hardware moderno</span>
+                <span class="ventaja-badge">🖥️ Virtualización</span>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+
+        <!-- Lista de reproducción -->
+        <div class="seccion-lista">
+            <h2 class="titulo-lista">🎬 Lista de Reproducción</h2>
+            <div class="lista-reproduccion" id="listaVideos"></div>
+        </div>
+    </div>
+
+    <script src="video.js"></script>
+</body>
+</html>

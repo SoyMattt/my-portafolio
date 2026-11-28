@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camilo Matias Quispe Chui | Portafolio / Portfolio</title>
+<style>
+  :root{
+    --bg:#0b1020;
+    --card:rgba(30,41,59,.75);
+    --text:#e6edf7;
+    --muted:#9fb0c9;
+    --accent:#38bdf8;
+    --accent2:#22c55e;
+    --accent3:#a78bfa;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:var(--bg);color:var(--text);
+    line-height:1.65;overflow-x:hidden;
+  }
+
+  /* Fondo animado */
+  .bg-anim{
+    position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(56,189,248,.18), transparent 40%),
+      radial-gradient(circle at 80% 30%, rgba(167,139,250,.16), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(34,197,94,.14), transparent 45%),
+      var(--bg);
+    animation:bgMove 18s ease-in-out infinite alternate;
+  }
+  @keyframes bgMove{
+    0%{background-position:0% 0%,100% 0%,50% 100%,0 0;}
+    100%{background-position:30% 20%,70% 40%,40% 70%,0 0;}
+  }
+
+  /* Selector de idioma */
+  .lang-switch{
+    position:fixed;top:16px;right:16px;z-index:50;
+    display:flex;gap:6px;background:rgba(11,16,32,.85);
+    padding:6px;border-radius:999px;border:1px solid #26344f;
+    backdrop-filter:blur(8px);
+  }
+  .lang-switch button{
+    border:none;cursor:pointer;padding:6px 14px;border-radius:999px;
+    font-weight:700;font-size:.85rem;background:transparent;color:var(--muted);
+    transition:all .25s;
+  }
+  .lang-switch button.active{
+    background:linear-gradient(90deg,var(--accent),var(--accent3));
+    color:#06101f;
+  }
+
+  header{
+    min-height:70vh;display:flex;flex-direction:column;justify-content:center;
+    align-items:center;text-align:center;padding:60px 20px;position:relative;
+  }
+  header h1{
+    font-size:clamp(1.9rem,5vw,3rem);
+    background:linear-gradient(90deg,var(--accent),var(--accent3),var(--accent2));
+    background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 6s linear infinite;
+  }
+  @keyframes shine{0%{background-position:0% 50%;}100%{background-position:300% 50%;}}
+  header p.sub{color:var(--muted);font-size:1.05rem;margin-top:10px;max-width:640px;}
+  .tag{
+    display:inline-block;margin-top:16px;padding:6px 16px;border-radius:999px;
+    background:rgba(56,189,248,.15);border:1px solid var(--accent);
+    color:var(--accent);font-size:.85rem;font-weight:700;
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+  .scroll-hint{margin-top:34px;color:var(--muted);font-size:.85rem;animation:bounce 1.8s infinite;}
+  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+  nav{
+    position:sticky;top:0;z-index:20;display:flex;justify-content:center;
+    gap:22px;flex-wrap:wrap;padding:14px;
+    background:rgba(11,16,32,.75);backdrop-filter:blur(10px);
+    border-bottom:1px solid #1f2b45;
+  }
+  nav a{
+    color:var(--text);text-decoration:none;font-weight:600;font-size:.92rem;
+    position:relative;padding:4px 2px;transition:color .25s;
+  }
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;
+    background:linear-gradient(90deg,var(--accent),var(--accent3));transition:width .3s;
+  }
+  nav a:hover{color:var(--accent);}
+  nav a:hover::after{width:100%;}
+
+  section{max-width:980px;margin:0 auto;padding:64px 20px;}
+  h2{font-size:clamp(1.3rem,3vw,1.7rem);margin-bottom:22px;padding-left:14px;border-left:4px solid var(--accent);}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  .card{
+    background:var(--card);border:1px solid #26344f;border-radius:16px;
+    padding:22px;margin-bottom:18px;backdrop-filter:blur(6px);
+    transition:transform .3s,box-shadow .3s,border-color .3s;
+  }
+  .card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 18px 40px rgba(56,189,248,.18);}
+  .card h3{color:var(--accent);margin-bottom:6px;}
+  .card .date{color:var(--muted);font-size:.85rem;margin-bottom:10px;}
+  ul{padding-left:20px;}
+  li{margin-bottom:6px;}
+
+  .skills{display:flex;flex-wrap:wrap;gap:10px;}
+  .skill{
+    background:#1b2742;padding:8px 16px;border-radius:10px;font-size:.9rem;
+    border:1px solid #2c3f63;transition:transform .2s,border-color .2s,color .2s;
+  }
+  .skill:hover{transform:translateY(-3px) scale(1.04);border-color:var(--accent2);color:var(--accent2);}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+
+  a.btn{
+    display:inline-block;margin-top:12px;padding:10px 22px;border-radius:10px;
+    background:linear-gradient(90deg,var(--accent),var(--accent3));
+    color:#06101f;font-weight:800;text-decoration:none;
+    transition:transform .25s,box-shadow .25s;
+  }
+  a.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 26px rgba(167,139,250,.35);}
+
+  .bar{background:#1b2742;border-radius:999px;height:10px;overflow:hidden;margin-top:6px;}
+  .bar span{
+    display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.4s ease;
+  }
+  .bar.animate span{width:var(--w);}
+
+  /* ====== TARJETAS DE PROYECTOS (CLICKEABLES) ====== */
+  .project-card{
+    display:block;text-decoration:none;color:inherit;
+    background:var(--card);border:1px solid #26344f;border-radius:16px;
+    padding:22px;backdrop-filter:blur(6px);
+    transition:transform .3s,box-shadow .3s,border-color .3s;
+    position:relative;overflow:hidden;
+  }
+  .project-card::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(56,189,248,.12),transparent 60%);
+    opacity:0;transition:opacity .3s;
+  }
+  .project-card:hover{transform:translateY(-8px) scale(1.02);border-color:var(--accent);box-shadow:0 22px 50px rgba(56,189,248,.25);}
+  .project-card:hover::before{opacity:1;}
+  .project-card .icon{font-size:2rem;margin-bottom:10px;display:block;}
+  .project-card h3{color:var(--accent);margin-bottom:6px;}
+  .project-card .date{color:var(--muted);font-size:.8rem;margin-bottom:10px;}
+  .project-card p{font-size:.92rem;color:var(--muted);}
+  .project-card .open{
+    display:inline-block;margin-top:14px;font-size:.85rem;font-weight:700;
+    color:var(--accent2);
+  }
+  .project-card .open::after{content:" →";transition:margin-left .25s;}
+  .project-card:hover .open::after{margin-left:6px;}
+
+  footer{text-align:center;padding:34px;color:var(--muted);font-size:.85rem;border-top:1px solid #1f2b45;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+</style>
+</head>
+<body>
+<div class="bg-anim"></div>
+
+<!-- SELECTOR DE IDIOMA -->
+<div class="lang-switch">
+  <button id="btn-es" class="active" onclick="setLang('es')">ES</button>
+  <button id="btn-en" onclick="setLang('en')">EN</button>
+</div>
+
+<header>
+  <h1>Camilo Matias Quispe Chui</h1>
+  <p class="sub" data-es="Estudiante de secundaria · Futuro Ingeniero en Sistemas · Desarrollador Web en formación"
+                  data-en="High school student · Future Systems Engineer · Web Developer in training"></p>
+  <span class="tag" data-es="El Alto, La Paz — Bolivia" data-en="El Alto, La Paz — Bolivia"></span>
+  <div class="scroll-hint" data-es="▼ desliza para ver más" data-en="▼ scroll to see more"></div>
+</header>
+
+<nav>
+  <a href="#sobre" data-es="Sobre mí" data-en="About me"></a>
+  <a href="#formacion" data-es="Formación" data-en="Education"></a>
+  <a href="#proyectos" data-es="Proyectos" data-en="Projects"></a>
+  <a href="#habilidades" data-es="Habilidades" data-en="Skills"></a>
+  <a href="#contacto" data-es="Contacto" data-en="Contact"></a>
+</nav>
+
+<section id="sobre" class="reveal">
+  <h2 data-es="Sobre mí" data-en="About me"></h2>
+  <div class="card">
+    <p data-es="Soy estudiante de 5.º de secundaria del Colegio Santiago I (El Alto), con promedio entre 90 y 98 y primer puesto de mi curso. Me apasiona la informática y la tecnología: estudio sistemas informáticos de forma autodidacta, tengo bases de programación y actualmente desarrollo un repositorio web de proyectos para mi colegio."
+       data-en="I am a 5th-year high school student at Santiago I School (El Alto), with an average between 90 and 98 and first place in my class. I am passionate about computing and technology: I study computer systems on my own, I have programming basics, and I am currently developing a web repository of projects for my school."></p>
+    <p style="margin-top:10px;"
+       data-es="Mi meta es cursar Ingeniería en Sistemas (o Medicina, según mi decisión final) y convertirme en un profesional de alto nivel. Soy disciplinado, curioso y aprendo rápido."
+       data-en="My goal is to study Systems Engineering (or Medicine, depending on my final decision) and become a top-level professional. I am disciplined, curious, and a fast learner."></p>
+  </div>
+</section>
+
+<section id="formacion" class="reveal">
+  <h2 data-es="Formación Académica" data-en="Education"></h2>
+  <div class="card">
+    <h3 data-es="Educación Secundaria" data-en="High School Education"></h3>
+    <p class="date" data-es="Colegio Santiago I — El Alto, La Paz | 2022 – 2026 (en curso)"
+                     data-en="Santiago I School — El Alto, La Paz | 2022 – 2026 (ongoing)"></p>
+    <ul>
+      <li data-es="5.º de secundaria (actual), proyección a 6.º de secundaria."
+          data-en="5th year of high school (current), projected to 6th year."></li>
+      <li data-es="Promedio general: 90–98/100. Primer puesto del curso."
+          data-en="Overall average: 90–98/100. First place in class."></li>
+      <li data-es="Cursos relevantes: Informática, Matemática, Ciencias Naturales."
+          data-en="Relevant courses: Computing, Mathematics, Natural Sciences."></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 data-es="Cursos Complementarios" data-en="Complementary Courses"></h3>
+    <ul>
+      <li data-es="Curso de Sistemas Informáticos — [Institución/plataforma], [año] – [año]"
+          data-en="Computer Systems Course — [Institution/platform], [year] – [year]"></li>
+      <li data-es="Programación básica (autodidacta) — [año]"
+          data-en="Basic programming (self-taught) — [year]"></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== PROYECTOS ===================== -->
+<section id="proyectos" class="reveal">
+  <h2 data-es="Proyectos y Prácticas" data-en="Projects & Practice"></h2>
+  <div class="grid">
+
+    <!-- PROYECTO 1 -->
+    <a class="project-card" href="https://localhost/tareas_mvc/" target="_blank" rel="noopener">
+      <span class="icon">🌐</span>
+      <h3 data-es="Repositorio Web tareas"
+          data-en="Santiago I School Web Repository"></h3>
+      <p class="date" data-es="El Alto | 2026 – actualidad" data-en="El Alto | 2026 – present"></p>
+      <p data-es="Sitio web para centralizar y exhibir los tareas estudiantiles de mi colegio."
+         data-en="Website to centralize and showcase student homeworks from my school."></p>
+      <span class="open" data-es="Abrir proyecto" data-en="Open project"></span>
+    </a>
+
+    <!-- PROYECTO 2 -->
+    <a class="project-card" href="file:///C:/Users/user11/Desktop/curriculum/linux%20tube/index.html" target="_blank" rel="noopener">
+      <span class="icon">💻</span>
+      <h3 data-es="lineux tube"
+          data-en="HTML &amp; CSS Practice"></h3>
+      <p class="date" data-es="2026" data-en="2026"></p>
+      <p data-es="un tipo  yotube para subir videos sobre sistemas operatios de linux."
+         data-en="eho  en html,css y  java suscript."></p>
+      <span class="open" data-es="Ver práctica" data-en="View practice"></span>
+    </a>
+
+    <!-- PROYECTO 3 -->
+    <a class="project-card" href="file:///C:/Users/user11/Desktop/curriculum/practica/calculadora.html" target="_blank" rel="noopener">
+      <span class="icon">🐍</span>
+      <h3 data-es="Calculadora en html"
+          data-en=" Calculator"></h3>
+      <p class="date" data-es="2026" data-en="2026"></p>
+      <p data-es="Programa básico en html para operaciones matemáticas."
+         data-en="Basic html program for math operations."></p>
+      <span class="open" data-es="Ver código" data-en="View code"></span>
+    </a>
+
+    <!-- PROYECTO 4 -->
+    <a class="project-card" href="file:///C:/Users/user11/Desktop/curriculum/practica/generador%20grafico.html" target="_blank" rel="noopener">
+      <span class="icon">📊</span>
+      <h3 data-es="generador grafico con simbolos"
+          data-en="generaded "></h3>
+      <p class="date" data-es="2025" data-en="2025"></p>
+      <p data-es="generador de simbolos echo  en html ."
+         data-en="genera graficos."></p>
+      <span class="open" data-es="Abrir presentación" data-en="Open presentation"></span>
+    </a>
+
+    <!-- PROYECTO 5 -->
+    <a class="project-card" href="file:///C:/Users/user11/Desktop/curriculum/practica/adivina%20el%20numero.html" target="_blank" rel="noopener">
+      <span class="icon">📄</span>
+      <h3 data-es="adivinar el numero"
+          data-en="adivina"></h3>
+      <p class="date" data-es="2025" data-en="2025"></p>
+      <p data-es="Documento de adivinarun numero echo  en html."
+         data-en="adijna jeje."></p>
+      <span class="open" data-es="Leer documento" data-en="Read document"></span>
+    </a>
+
+    <!-- PROYECTO 6 -->
+    <a class="project-card" href="file:///C:/Users/user11/Desktop/curriculum/CARRUSEL%20DE%20IMAGENES.html" target="_blank" rel="noopener">
+      <span class="icon">🎨</span>
+      <h3 data-es="carrusel de imagenes"
+          data-en="las imagenespueden "></h3>
+      <p class="date" data-es="2026" data-en="2026"></p>
+      <p data-es="pon imagnes desde tu computador ."
+         data-en="cualquier imagne se ve y  puedes pasar uno por uno para ver tus imagnes."></p>
+      <span class="open" data-es="Ver diseño" data-en="View design"></span>
+    </a>
+
+  </div>
+</section>
+
+<section id="habilidades" class="reveal">
+  <h2 data-es="Habilidades" data-en="Skills"></h2>
+  <div class="grid">
+    <div class="card">
+      <h3 data-es="Técnicas" data-en="Technical"></h3>
+      <div class="skills">
+        <span class="skill" data-es="Manejo de PC (usuario avanzado)" data-en="PC skills (advanced user)"></span>
+        <span class="skill" data-es="Windows / Office" data-en="Windows / Office"></span>
+        <span class="skill" data-es="Programación básica" data-en="Basic programming"></span>
+        <span class="skill" data-es="HTML / CSS (en aprendizaje)" data-en="HTML / CSS (learning)"></span>
+        <span class="skill" data-es="Sistemas informáticos" data-en="Computer systems"></span>
+      </div>
+    </div>
+    <div class="card">
+      <h3 data-es="Blandas" data-en="Soft Skills"></h3>
+      <div class="skills">
+        <span class="skill" data-es="Disciplina" data-en="Discipline"></span>
+        <span class="skill" data-es="Aprendizaje continuo" data-en="Continuous learning"></span>
+        <span class="skill" data-es="Trabajo en equipo" data-en="Teamwork"></span>
+        <span class="skill" data-es="Responsabilidad" data-en="Responsibility"></span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 data-es="Idiomas" data-en="Languages"></h3>
+    <p data-es="Español — Nativo" data-en="Spanish — Native"></p>
+    <div class="bar" style="--w:100%"><span></span></div>
+    <p style="margin-top:14px;" data-es="Inglés — Básico" data-en="English — Basic"></p>
+    <div class="bar" style="--w:35%"><span></span></div>
+  </div>
+</section>
+
+<section id="contacto" class="reveal">
+  <h2 data-es="Contacto" data-en="Contact"></h2>
+  <div class="card">
+    <p>📞 <span data-es="Teléfono" data-en="Phone"></span>: +591 74903656</p>
+    <p>📧 <span data-es="Correo" data-en="Email"></span>: <a href="mailto:tu_correo@gmail.com" style="color:var(--accent);">tu_correo@gmail.com</a></p>
+    <p>💻 GitHub: <a href="https://github.com/TU_USUARIO" target="_blank" rel="noopener" style="color:var(--accent);">github.com/TU_USUARIO</a></p>
+    <p>🔗 LinkedIn: <a href="#" target="_blank" rel="noopener" style="color:var(--accent);">[pendiente]</a></p>
+  </div>
+</section>
+
+<footer id="footer"></footer>
+
+<script>
+  /* ====== TRADUCCIONES ====== */
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-es]').forEach(el=>{
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+    document.getElementById('btn-es').classList.toggle('active', lang==='es');
+    document.getElementById('btn-en').classList.toggle('active', lang==='en');
+    document.getElementById('footer').textContent =
+      lang==='es'
+        ? '© ' + new Date().getFullYear() + ' Camilo Matias Quispe Chui — Portafolio personal.'
+        : '© ' + new Date().getFullYear() + ' Camilo Matias Quispe Chui — Personal portfolio.';
+    localStorage.setItem('cv-lang', lang);
+  }
+
+  /* Cargar idioma guardado */
+  const saved = localStorage.getItem('cv-lang') || 'es';
+  setLang(saved);
+
+  /* ====== REVEAL ON SCROLL ====== */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        e.target.querySelectorAll('.bar').forEach(b=>b.classList.add('animate'));
+      }
+    });
+  },{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+</script>
+</body>
+</html>

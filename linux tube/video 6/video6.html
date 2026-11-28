@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linuxtube - Reproduciendo: Manjaro</title>
+    <link rel="stylesheet" href="video.css">
+</head>
+<body>
+
+    <!-- Botón para volver al index -->
+    <header class="header">
+        <a href="../index.html" class="btn-linuxtube">🐧 Linuxtube</a>
+    </header>
+
+    <div class="contenedor-principal">
+        <!-- Sección del video -->
+        <div class="seccion-video">
+            <div class="video-wrapper">
+                <div class="video-border-lights">
+<video class="video-iframe" controls autoplay>
+    <source src="../video de prueba.mp4" type="video/mp4">
+</video>
+                </div>
+            </div>
+<div class="info-video">
+    <h1 class="titulo-video">💜 Manjaro - Basado en Arch Linux, más sencillo de usar</h1>
+    
+    <div class="descripcion-video">
+        <!-- ¿Qué es? -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">📌 ¿Qué es Manjaro?</h2>
+            <p class="seccion-texto">Manjaro es una distribución GNU/Linux basada en Arch Linux, diseñada para ser <strong>fácil de usar, accesible y estable</strong>, manteniendo gran parte de la potencia y personalización de Arch.</p>
+            <ul class="lista-datos">
+                <li><span class="lista-bold">📅 Año de creación:</span> 2011</li>
+                <li><span class="lista-bold">👤 Creador:</span> Roland Singer</li>
+                <li><span class="lista-bold">🎯 Apodo:</span> "Arch Linux fácil"</li>
+                <li><span class="lista-bold">🎨 Filosofía:</span> Hacer accesible Arch Linux a usuarios menos experimentados</li>
+            </ul>
+        </div>
+
+        <!-- Características -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">⚡ Características principales</h2>
+            <ul class="lista-viñetas">
+                <li><strong>🔧 Basado en Arch:</strong> Hereda rolling release, pacman y acceso al AUR</li>
+                <li><strong>🛡️ Rolling release estabilizado:</strong> Retiene paquetes ~2 semanas para pruebas y evitar problemas</li>
+                <li><strong>📀 Instalador gráfico (Calamares):</strong> Asistente visual y sencillo</li>
+                <li><strong>🖥️ Manjaro Settings Manager (MSM):</strong> Gestiona kernels, controladores e idiomas desde interfaz gráfica</li>
+                <li><strong>🎨 Múltiples entornos:</strong> Xfce (principal), KDE Plasma, GNOME, Cinnamon, MATE, i3</li>
+                <li><strong>🎮 Soporte para controladores propietarios:</strong> NVIDIA, AMD, Broadcom con un clic</li>
+                <li><strong>📦 Acceso al AUR, Flatpak y Snap:</strong> Con la herramienta pamac</li>
+            </ul>
+        </div>
+
+        <!-- ¿Para qué sirve? -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">🎯 ¿Para qué sirve?</h2>
+            <ul class="lista-viñetas">
+                <li><strong>🖥️ Escritorio sin complejidad de Arch</strong> — software actualizado con instalación sencilla</li>
+                <li><strong>🎮 Gaming en Linux</strong> — excelente con Steam, Lutris y controladores NVIDIA</li>
+                <li><strong>💻 Entorno de desarrollo moderno</strong> — Node.js, Python, Docker fácil de instalar</li>
+                <li><strong>🔄 Revivir equipos de gama media</strong> — funciona bien con Xfce en 4GB RAM</li>
+                <li><strong>🏠 Servidores domésticos</strong> — Plex o Nextcloud en PC de casa</li>
+                <li><strong>📚 Aprendizaje de Linux</strong> — conceptos avanzados desde interfaz gráfica</li>
+            </ul>
+        </div>
+
+        <!-- Ventajas en badges -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">💎 Ventajas</h2>
+            <div class="ventajas-grid">
+                <span class="ventaja-badge">🚀 Fácil instalación</span>
+                <span class="ventaja-badge">📦 Acceso al AUR</span>
+                <span class="ventaja-badge">🎮 Soporte NVIDIA fácil</span>
+                <span class="ventaja-badge">🎨 Múltiples sabores</span>
+                <span class="ventaja-badge">🛡️ Más estable que Arch</span>
+                <span class="ventaja-badge">👥 Comunidad activa</span>
+                <span class="ventaja-badge">🔄 No requiere reinstalar</span>
+                <span class="ventaja-badge">💻 Software actualizado</span>
+                <span class="ventaja-badge">🖥️ Herramientas gráficas</span>
+                <span class="ventaja-badge">🔧 Personalizable</span>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+
+        <!-- Lista de reproducción -->
+        <div class="seccion-lista">
+            <h2 class="titulo-lista">🎬 Lista de Reproducción</h2>
+            <div class="lista-reproduccion" id="listaVideos"></div>
+        </div>
+    </div>
+
+    <script src="video.js"></script>
+</body>
+</html>

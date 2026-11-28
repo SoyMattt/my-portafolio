@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fibonacci Calculator ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .formula {
+            text-align: center;
+            padding: 15px;
+            background: #f0f4f8;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 1.2em;
+            color: #555;
+        }
+
+        .formula span {
+            font-family: 'Courier New', monospace;
+            background: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            outline: none;
+            transition: border-color 0.3s;
+            min-width: 200px;
+        }
+
+        input:focus {
+            border-color: #667eea;
+        }
+
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .btn-generate {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-generate:hover:not(:disabled) {
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-generate:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-clear {
+            background: #f0f4f8;
+            color: #555;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-clear:hover {
+            background: #e4e8f0;
+            transform: translateY(-2px);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            margin: 10px 0;
+            padding: 10px;
+            background: #fde8e8;
+            border-radius: 8px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .result-section {
+            margin-top: 30px;
+        }
+
+        .fibonacci-numbers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            min-height: 60px;
+        }
+
+        .fib-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            animation: popIn 0.5s ease;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fib-number:nth-child(even) {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+
+        .stats {
+            background: #f0f4f8;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .chart-container {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8fafd;
+            border-radius: 15px;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 10px;
+            min-height: 150px;
+            margin-top: 15px;
+        }
+
+        .bar {
+            width: 40px;
+            background: linear-gradient(to top, #667eea, #764ba2);
+            border-radius: 8px 8px 0 0;
+            transition: height 0.5s ease;
+            position: relative;
+            animation: growBar 0.5s ease;
+        }
+
+        @keyframes growBar {
+            from { height: 0; }
+        }
+
+        .bar-label {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8em;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            font-weight: 600;
+            z-index: 1000;
+        }
+
+        /* Dark mode */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1c2c, #2a2f4b);
+        }
+
+        body.dark-mode .card {
+            background: rgba(30, 35, 50, 0.95);
+        }
+
+        body.dark-mode h1 {
+            background: linear-gradient(135deg, #8b9eff, #b184e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.dark-mode .formula {
+            background: #2a2f4b;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode input {
+            background: #2a2f4b;
+            border-color: #3a405b;
+            color: white;
+        }
+
+        body.dark-mode .stats {
+            background: #2a2f4b;
+        }
+
+        body.dark-mode .stat-label {
+            color: #aaa;
+        }
+
+        body.dark-mode .stat-value {
+            color: white;
+        }
+
+        body.dark-mode .chart-container {
+            background: #2a2f4b;
+        }
+
+        body.dark-mode .bar-label {
+            color: #aaa;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .fib-number {
+                font-size: 1em;
+                padding: 8px 15px;
+            }
+
+            .bar {
+                width: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleDarkMode()">🌙 Modo Oscuro</button>
+
+    <div class="container">
+        <div class="card">
+            <h1>🔢 Calculadora de Fibonacci</h1>
+            
+            <div class="formula">
+                <span>F(n) = F(n-1) + F(n-2)</span>
+            </div>
+
+            <div class="input-group">
+                <input type="number" id="numberInput" placeholder="Ingresa un número (1-30)" min="1" max="30" value="8">
+                <button class="btn-generate" id="generateBtn" onclick="generateFibonacci()">✨ Generar Secuencia</button>
+                <button class="btn-clear" onclick="clearResults()">🗑️ Limpiar</button>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+
+            <div class="result-section">
+                <h3>📊 Secuencia de Fibonacci:</h3>
+                <div id="fibonacciNumbers" class="fibonacci-numbers"></div>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Términos</div>
+                        <div class="stat-value" id="termCount">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Suma Total</div>
+                        <div class="stat-value" id="totalSum">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Último Número</div>
+                        <div class="stat-value" id="lastNumber">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="chartContainer" class="chart-container" style="display: none;">
+                <h4>📈 Representación Visual</h4>
+                <div id="barChart" class="bar-chart"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isGenerating = false;
+
+        function generateFibonacci() {
+            if (isGenerating) return;
+
+            const input = document.getElementById('numberInput');
+            const errorMessage = document.getElementById('errorMessage');
+            const n = parseInt(input.value);
+            
+            // Validaciones
+            if (!input.value) {
+                showError('Ingresa un número válido');
+                return;
+            }
+            
+            if (isNaN(n) || n < 1 || n > 30) {
+                showError('Por favor ingresa un número entre 1 y 30');
+                return;
+            }
+
+            // Deshabilitar botón
+            isGenerating = true;
+            const generateBtn = document.getElementById('generateBtn');
+            generateBtn.disabled = true;
+            
+            // Limpiar mensaje de error
+            errorMessage.classList.remove('show');
+            
+            // Generar secuencia (método iterativo eficiente)
+            const fibonacci = [0, 1];
+            for (let i = 2; i < n; i++) {
+                fibonacci[i] = fibonacci[i - 1] + fibonacci[i - 2];
+            }
+            
+            // Si n = 1, solo mostrar [0]
+            if (n === 1) {
+                fibonacci.length = 1;
+            }
+            
+            // Mostrar resultados
+            displayResults(fibonacci);
+            
+            // Habilitar botón después de 1 segundo
+            setTimeout(() => {
+                isGenerating = false;
+                generateBtn.disabled = false;
+            }, 1000);
+        }
+
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+            
+            // Ocultar después de 3 segundos
+            setTimeout(() => {
+                errorMessage.classList.remove('show');
+            }, 3000);
+        }
+
+        function displayResults(fibonacci) {
+            const container = document.getElementById('fibonacciNumbers');
+            const termCount = document.getElementById('termCount');
+            const totalSum = document.getElementById('totalSum');
+            const lastNumber = document.getElementById('lastNumber');
+            const chartContainer = document.getElementById('chartContainer');
+            
+            // Limpiar y mostrar números con animación
+            container.innerHTML = '';
+            
+            fibonacci.forEach((num, index) => {
+                setTimeout(() => {
+                    const numberElement = document.createElement('span');
+                    numberElement.className = 'fib-number';
+                    numberElement.textContent = num;
+                    numberElement.style.animationDelay = `${index * 0.1}s`;
+                    container.appendChild(numberElement);
+                }, index * 100);
+            });
+            
+            // Calcular suma
+            const sum = fibonacci.reduce((acc, curr) => acc + curr, 0);
+            
+            // Actualizar estadísticas
+            termCount.textContent = fibonacci.length;
+            totalSum.textContent = sum.toLocaleString();
+            lastNumber.textContent = fibonacci[fibonacci.length - 1];
+            
+            // Crear gráfico de barras
+            createBarChart(fibonacci);
+            chartContainer.style.display = 'block';
+        }
+
+        function createBarChart(fibonacci) {
+            const chart = document.getElementById('barChart');
+            chart.innerHTML = '';
+            
+            // Encontrar el valor máximo para escalar
+            const maxValue = Math.max(...fibonacci);
+            
+            fibonacci.forEach((num, index) => {
+                const barContainer = document.createElement('div');
+                barContainer.style.display = 'flex';
+                barContainer.style.flexDirection = 'column';
+                barContainer.style.alignItems = 'center';
+                
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                
+                // Escalar altura (máximo 120px)
+                const height = maxValue > 0 ? (num / maxValue) * 120 : 0;
+                bar.style.height = `${Math.max(20, height)}px`;
+                
+                const label = document.createElement('span');
+                label.className = 'bar-label';
+                label.textContent = num;
+                
+                barContainer.appendChild(bar);
+                barContainer.appendChild(label);
+                chart.appendChild(barContainer);
+            });
+        }
+
+        function clearResults() {
+            document.getElementById('fibonacciNumbers').innerHTML = '';
+            document.getElementById('termCount').textContent = '0';
+            document.getElementById('totalSum').textContent = '0';
+            document.getElementById('lastNumber').textContent = '0';
+            document.getElementById('chartContainer').style.display = 'none';
+            document.getElementById('numberInput').value = '8';
+            document.getElementById('errorMessage').classList.remove('show');
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const toggleBtn = document.querySelector('.theme-toggle');
+            if (document.body.classList.contains('dark-mode')) {
+                toggleBtn.textContent = '☀️ Modo Claro';
+            } else {
+                toggleBtn.textContent = '🌙 Modo Oscuro';
+            }
+        }
+
+        // Permitir generar con Enter
+        document.getElementById('numberInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateFibonacci();
+            }
+        });
+
+        // Validar entrada mientras se escribe
+        document.getElementById('numberInput').addEventListener('input', function() {
+            let value = parseInt(this.value);
+            if (value > 30) {
+                this.value = 30;
+                showError('El máximo permitido es 30');
+            }
+            if (value < 1 && this.value !== '') {
+                this.value = 1;
+                showError('El mínimo permitido es 1');
+            }
+        });
+    </script>
+</body>
+</html>

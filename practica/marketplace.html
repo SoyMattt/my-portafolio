@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketPlace - Compra y Venta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.3rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem 5%;
+        }
+
+        /* Página de Inicio */
+        .hero {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 4rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .cta-button {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button.primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .cta-button.secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Página de Compras */
+        .products-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f5f7fa, #e4e8f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .product-rating {
+            color: #f1c40f;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+        }
+
+        /* Página de Ventas */
+        .sell-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .sell-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .sell-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        .category-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .category-option {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-option:hover, .category-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .my-products {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-list {
+            margin-top: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-item-info h4 {
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-item-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .product-item-price {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        /* Modal del Carrito */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.3);
+            transition: right 0.3s;
+            z-index: 1001;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .cart-modal.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .close-cart {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .cart-total {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #f5f7fa;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1000;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* Utilidades */
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .sell-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-modal {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">MarketPlace</div>
+        <ul class="nav-menu">
+            <li><a href="#" onclick="showPage('home')" class="active">Inicio</a></li>
+            <li><a href="#" onclick="showPage('compras')">Compras</a></li>
+            <li><a href="#" onclick="showPage('ventas')">Ventas</a></li>
+        </ul>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </nav>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <!-- Carrito Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-total" id="cartTotal">Total: $0</div>
+        <button class="submit-btn" onclick="checkout()" style="margin-top: 1rem;">Comprar Ahora</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Página de Inicio -->
+        <div id="homePage">
+            <div class="hero">
+                <h1>Bienvenido a MarketPlace</h1>
+                <p>La mejor plataforma para comprar y vender productos</p>
+                <div class="cta-buttons">
+                    <button class="cta-button primary" onclick="showPage('compras')">🛍️ Comprar Ahora</button>
+                    <button class="cta-button secondary" onclick="showPage('ventas')">💰 Vender Productos</button>
+                </div>
+            </div>
+
+            <div class="categories">
+                <div class="category-card" onclick="showPage('compras'); filterProducts('electronica')">
+                    <div class="category-icon">📱</div>
+                    <h3>Electrónica</h3>
+                    <p>Los mejores dispositivos</p>
+                </div>
+                <div class="category-card" onclick="showPage('compras'); filterProducts('ropa')">
+                    <div class="category-icon">👕</div>
+                    <h3>Ropa</h3>
+                    <p>Moda y estilo</p>
+                </div>
+                <div class="category-card" onclick="showPage('compras'); filterProducts('hogar')">
+                    <div class="category-icon">🏠</div>
+                    <h3>Hogar</h3>
+                    <p>Decora tu espacio</p>
+                </div>
+                <div class="category-card" onclick="showPage('compras'); filterProducts('deportes')">
+                    <div class="category-icon">⚽</div>
+                    <h3>Deportes</h3>
+                    <p>Vida activa</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página de Compras -->
+        <div id="comprasPage" class="hidden">
+            <div class="products-section">
+                <h2 class="section-title">Productos Disponibles</h2>
+                
+                <div class="filters">
+                    <button class="filter-btn active" onclick="filterProducts('todos')">Todos</button>
+                    <button class="filter-btn" onclick="filterProducts('electronica')">Electrónica</button>
+                    <button class="filter-btn" onclick="filterProducts('ropa')">Ropa</button>
+                    <button class="filter-btn" onclick="filterProducts('hogar')">Hogar</button>
+                    <button class="filter-btn" onclick="filterProducts('deportes')">Deportes</button>
+                </div>
+
+                <div class="products-grid" id="productsGrid"></div>
+            </div>
+        </div>
+
+        <!-- Página de Ventas -->
+        <div id="ventasPage" class="hidden">
+            <div class="sell-section">
+                <h2 class="section-title">¿Qué quieres vender?</h2>
+                
+                <div class="sell-container">
+                    <div class="sell-form">
+                        <h3 style="margin-bottom: 1.5rem;">Publicar Producto</h3>
+                        
+                        <div class="form-group">
+                            <label>Categoría del producto</label>
+                            <div class="category-options">
+                                <div class="category-option" onclick="selectCategory('electronica')" id="cat-electronica">📱 Electrónica</div>
+                                <div class="category-option" onclick="selectCategory('ropa')" id="cat-ropa">👕 Ropa</div>
+                                <div class="category-option" onclick="selectCategory('hogar')" id="cat-hogar">🏠 Hogar</div>
+                                <div class="category-option" onclick="selectCategory('deportes')" id="cat-deportes">⚽ Deportes</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Nombre del producto</label>
+                            <input type="text" id="productName" placeholder="Ej: iPhone 13, Zapatillas Nike...">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Descripción</label>
+                            <textarea id="productDescription" rows="4" placeholder="Describe tu producto..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Precio ($)</label>
+                            <input type="number" id="productPrice" placeholder="0.00" min="0" step="0.01">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Imagen (URL o emoji)</label>
+                            <input type="text" id="productImage" placeholder="📱 o URL de imagen">
+                        </div>
+
+                        <button class="submit-btn" onclick="publishProduct()">Publicar Producto</button>
+                    </div>
+
+                    <div class="my-products">
+                        <h3>Tus Productos en Venta</h3>
+                        <div class="product-list" id="myProducts"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de productos
+        let products = [
+            // Electrónica (5 productos)
+            { id: 1, name: "iPhone 14 Pro", price: 999.99, category: "electronica", image: "📱", rating: 5, description: "El último iPhone" },
+            { id: 2, name: "MacBook Pro", price: 1299.99, category: "electronica", image: "💻", rating: 5, description: "Para profesionales" },
+            { id: 3, name: "Samsung Galaxy S23", price: 899.99, category: "electronica", image: "📱", rating: 4, description: "Potente Android" },
+            { id: 4, name: "iPad Air", price: 599.99, category: "electronica", image: "📱", rating: 5, description: "Versátil y portátil" },
+            { id: 5, name: "AirPods Pro", price: 249.99, category: "electronica", image: "🎧", rating: 4, description: "Sonido premium" },
+            
+            // Ropa (5 productos)
+            { id: 6, name: "Camisa Polo", price: 29.99, category: "ropa", image: "👕", rating: 4, description: "Estilo casual" },
+            { id: 7, name: "Jeans Levi's", price: 79.99, category: "ropa", image: "👖", rating: 5, description: "Clásicos y duraderos" },
+            { id: 8, name: "Chaqueta de Cuero", price: 199.99, category: "ropa", image: "🧥", rating: 5, description: "Estilo rockero" },
+            { id: 9, name: "Zapatillas Nike", price: 89.99, category: "ropa", image: "👟", rating: 4, description: "Deportivas y cómodas" },
+            { id: 10, name: "Vestido Floral", price: 49.99, category: "ropa", image: "👗", rating: 4, description: "Perfecto para primavera" },
+            
+            // Hogar (5 productos)
+            { id: 11, name: "Sofá Seccional", price: 599.99, category: "hogar", image: "🛋️", rating: 5, description: "Comodidad para tu sala" },
+            { id: 12, name: "Mesa de Centro", price: 149.99, category: "hogar", image: "🪑", rating: 4, description: "Diseño moderno" },
+            { id: 13, name: "Lámpara LED", price: 39.99, category: "hogar", image: "💡", rating: 4, description: "Iluminación ambiental" },
+            { id: 14, name: "Juego de Sábanas", price: 29.99, category: "hogar", image: "🛏️", rating: 3, description: "Suaves y cómodas" },
+            { id: 15, name: "Ollas y Sartenes", price: 89.99, category: "hogar", image: "🍳", rating: 5, description: "Set de cocina" }
+        ];
+
+        let userProducts = [];
+        let cart = [];
+        let currentFilter = 'todos';
+        let selectedCategory = '';
+
+        // Mostrar página seleccionada
+        function showPage(page) {
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('comprasPage').classList.add('hidden');
+            document.getElementById('ventasPage').classList.add('hidden');
+            document.getElementById(page + 'Page').classList.remove('hidden');
+
+            // Actualizar clase activa en menú
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.classList.remove('active');
+                if(link.textContent.toLowerCase() === page) {
+                    link.classList.add('active');
+                }
+            });
+
+            if(page === 'compras') {
+                displayProducts();
+            }
+        }
+
+        // Mostrar productos en la página de compras
+        function displayProducts() {
+            const grid = document.getElementById('productsGrid');
+            let filteredProducts = products;
+
+            if(currentFilter !== 'todos') {
+                filteredProducts = products.filter(p => p.category === currentFilter);
+            }
+
+            grid.innerHTML = '';
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">${product.image}</div>
+                    <div class="product-info">
+                        <div class="product-title">${product.name}</div>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <div class="product-rating">${'⭐'.repeat(product.rating)}</div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">Agregar al Carrito</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filtrar productos
+        function filterProducts(category) {
+            currentFilter = category;
+            
+            // Actualizar botones de filtro
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.textContent.toLowerCase().includes(category) || 
+                   (category === 'todos' && btn.textContent === 'Todos')) {
+                    btn.classList.add('active');
+                }
+            });
+
+            displayProducts();
+        }
+
+        // Funciones del Carrito
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            updateCart();
+            showNotification('Producto agregado al carrito');
+        }
+
+        function updateCart() {
+            document.getElementById('cartCount').textContent = cart.length;
+            
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = '';
+            
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                cartItems.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <div>${item.name}</div>
+                            <small>$${item.price.toFixed(2)}</small>
+                        </div>
+                        <button class="delete-btn" onclick="removeFromCart(${index})">Eliminar</button>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('cartTotal').textContent = `Total: $${total.toFixed(2)}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            document.getElementById('cartModal').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('show');
+        }
+
+        function checkout() {
+            if(cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            alert('¡Compra realizada con éxito!');
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        // Funciones de Ventas
+        function selectCategory(category) {
+            selectedCategory = category;
+            
+            // Actualizar UI de categorías
+            document.querySelectorAll('.category-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.getElementById(`cat-${category}`).classList.add('selected');
+        }
+
+        function publishProduct() {
+            const name = document.getElementById('productName').value;
+            const description = document.getElementById('productDescription').value;
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const image = document.getElementById('productImage').value || '📦';
+
+            if(!selectedCategory || !name || !description || !price) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+
+            const newProduct = {
+                id: userProducts.length + 1000,
+                name: name,
+                price: price,
+                category: selectedCategory,
+                image: image,
+                description: description
+            };
+
+            userProducts.push(newProduct);
+            displayUserProducts();
+
+            // Limpiar formulario
+            document.getElementById('productName').value = '';
+            document.getElementById('productDescription').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productImage').value = '';
+            document.querySelectorAll('.category-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            selectedCategory = '';
+
+            showNotification('Producto publicado con éxito');
+        }
+
+        function displayUserProducts() {
+            const list = document.getElementById('myProducts');
+            list.innerHTML = '';
+
+            if(userProducts.length === 0) {
+                list.innerHTML = '<p style="color: #666; text-align: center;">No tienes productos en venta</p>';
+                return;
+            }
+
+            userProducts.forEach((product, index) => {
+                list.innerHTML += `
+                    <div class="product-item">
+                        <div class="product-item-info">
+                            <h4>${product.name}</h4>
+                            <p>${product.description}</p>
+                        </div>
+                        <div class="product-item-price">$${product.price.toFixed(2)}</div>
+                        <button class="delete-btn" onclick="deleteUserProduct(${index})">Eliminar</button>
+                    </div>
+                `;
+            });
+        }
+
+        function deleteUserProduct(index) {
+            userProducts.splice(index, 1);
+            displayUserProducts();
+            showNotification('Producto eliminado');
+        }
+
+        // Utilidades
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #667eea, #764ba2);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                z-index: 2000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>

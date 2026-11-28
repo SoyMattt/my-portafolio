@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linuxtube - Reproduciendo: Elementary OS</title>
+    <link rel="stylesheet" href="video.css">
+</head>
+<body>
+
+    <!-- Botón para volver al index -->
+    <header class="header">
+        <a href="../index.html" class="btn-linuxtube">🐧 Linuxtube</a>
+    </header>
+
+    <div class="contenedor-principal">
+        <!-- Sección del video -->
+        <div class="seccion-video">
+            <div class="video-wrapper">
+                <div class="video-border-lights">
+<video class="video-iframe" controls autoplay>
+    <source src="../video de prueba.mp4" type="video/mp4">
+</video>
+                </div>
+            </div>
+<div class="info-video">
+    <h1 class="titulo-video">✨ Elementary OS - Destaca por su diseño elegante</h1>
+    
+    <div class="descripcion-video">
+        <!-- ¿Qué es? -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">📌 ¿Qué es Elementary OS?</h2>
+            <p class="seccion-texto">Elementary OS es una distribución GNU/Linux de código abierto, basada en Ubuntu, que destaca por su <strong>diseño elegante, cuidado y una experiencia de usuario muy pulida</strong>. Está diseñada para ser un "sustituto ético y potente para Windows y macOS".</p>
+            <ul class="lista-datos">
+                <li><span class="lista-bold">📅 Año de creación:</span> 2011</li>
+                <li><span class="lista-bold">🏢 Desarrollado por:</span> elementary, Inc. (Danielle Foré, CEO)</li>
+                <li><span class="lista-bold">🎨 Apodo:</span> "La distribución Linux más bonita"</li>
+                <li><span class="lista-bold">🎯 Filosofía:</span> Respeto por la privacidad y diseño coherente</li>
+            </ul>
+        </div>
+
+        <!-- Características -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">⚡ Características principales</h2>
+            <ul class="lista-viñetas">
+                <li><strong>🎨 Pantheon:</strong> Escritorio modular con Gala (ventanas), Wingpanel (panel) y Plank (dock)</li>
+                <li><strong>📏 Diseño UX impecable:</strong> Sigue guías estrictas, aplicaciones autoexplicativas y minimalistas</li>
+                <li><strong>💰 Paga lo que quieras (Pay-What-You-Want):</strong> Gratuito, con opción de apoyar el proyecto</li>
+                <li><strong>🔒 Sesión Segura con Wayland:</strong> Protege contra captura de pantalla y pulsaciones no autorizadas</li>
+                <li><strong>📦 AppCenter curado:</strong> Tienda de apps revisadas, seguras y respetuosas con la privacidad</li>
+                <li><strong>🖱️ Gestos multitáctiles:</strong> Deslizar con 3 dedos para cambiar espacios de trabajo</li>
+                <li><strong>📱 Apps nativas:</strong> Archivos, Correo, Calendario, Música, Fotos, Cámara, Terminal y Code</li>
+                <li><strong>🔐 Respeto por la privacidad:</strong> Sin telemetría, sin anuncios, indicadores de cámara/micrófono</li>
+                <li><strong>⏰ Control parental:</strong> Tiempo en pantalla, límites y gestión de sitios web</li>
+            </ul>
+        </div>
+
+        <!-- ¿Para qué sirve? -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">🎯 ¿Para qué sirve?</h2>
+            <ul class="lista-viñetas">
+                <li><strong>🏠 Usuario doméstico</strong> — alternativa bonita y fácil a Windows/macOS</li>
+                <li><strong>🍎 Migración desde macOS</strong> — estética familiar (dock inferior, panel superior)</li>
+                <li><strong>💻 Portátiles con HiDPI</strong> — excelente soporte para pantallas de alta resolución</li>
+                <li><strong>📚 Educación y programación</strong> — editor "Code" para Python, HTML y Git integrado</li>
+                <li><strong>🔒 Privacidad como prioridad</strong> — ideal para abogados, periodistas y datos sensibles</li>
+            </ul>
+        </div>
+
+        <!-- Ventajas en badges -->
+        <div class="descripcion-seccion">
+            <h2 class="seccion-titulo">💎 Ventajas</h2>
+            <div class="ventajas-grid">
+                <span class="ventaja-badge">🎨 Diseño superior y elegante</span>
+                <span class="ventaja-badge">📱 UX intuitivo y fácil</span>
+                <span class="ventaja-badge">🔒 Respeto absoluto a la privacidad</span>
+                <span class="ventaja-badge">⚡ Rendimiento ligero y rápido</span>
+                <span class="ventaja-badge">🛡️ Sesión Segura con Wayland</span>
+                <span class="ventaja-badge">📦 AppCenter curado sin malware</span>
+                <span class="ventaja-badge">🎨 Apps nativas de alta calidad</span>
+                <span class="ventaja-badge">💰 Modelo "paga lo que quieras"</span>
+                <span class="ventaja-badge">🍎 Familiar para usuarios Mac</span>
+                <span class="ventaja-badge">🔧 Basado en Ubuntu LTS</span>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+
+        <!-- Lista de reproducción -->
+        <div class="seccion-lista">
+            <h2 class="titulo-lista">🎬 Lista de Reproducción</h2>
+            <div class="lista-reproduccion" id="listaVideos"></div>
+        </div>
+    </div>
+
+    <script src="video.js"></script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Adivina el Número Secreto</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .info-box {
+            background: #f7f7f7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            color: #764ba2;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        input[type="number"] {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+
+        button {
+            background: #764ba2;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #667eea;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 500;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .message.hint {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .message.success {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .message.error {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .attempts-history {
+            background: #f7f7f7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .history-title {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .history-item {
+            padding: 8px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            color: #555;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-number {
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .history-result {
+            font-style: italic;
+        }
+
+        .new-game-btn {
+            background: #4CAF50;
+            margin-top: 10px;
+        }
+
+        .new-game-btn:hover {
+            background: #45a049;
+        }
+
+        @media (max-width: 480px) {
+            .game-container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            input[type="number"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>🎲 Adivina el Número</h1>
+        <div class="subtitle">¿Podrás descubrir el número secreto?</div>
+
+        <div class="info-box">
+            <div class="info-item">
+                <div class="info-label">Rango</div>
+                <div class="info-value">1 - 100</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Intentos</div>
+                <div class="info-value" id="attemptCount">0</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Mejor racha</div>
+                <div class="info-value" id="bestScore">0</div>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <input type="number" id="guessInput" placeholder="Ingresa tu número" min="1" max="100">
+            <button id="guessBtn">Adivinar</button>
+        </div>
+
+        <div class="message" id="messageBox">
+            🔍 Ingresa un número entre 1 y 100
+        </div>
+
+        <button id="newGameBtn" class="new-game-btn">🎯 Nuevo Juego</button>
+
+        <div class="attempts-history" id="historyContainer">
+            <div class="history-title">📝 Historial de intentos</div>
+            <div id="historyList"></div>
+        </div>
+    </div>
+
+    <script>
+        // Clase para manejar el juego
+        class AdivinaElNumero {
+            constructor() {
+                this.secretNumber = this.generateSecretNumber();
+                this.attempts = 0;
+                this.gameOver = false;
+                this.bestScore = this.loadBestScore();
+                this.attemptsHistory = [];
+                
+                // Referencias a elementos del DOM
+                this.guessInput = document.getElementById('guessInput');
+                this.guessBtn = document.getElementById('guessBtn');
+                this.newGameBtn = document.getElementById('newGameBtn');
+                this.messageBox = document.getElementById('messageBox');
+                this.attemptCount = document.getElementById('attemptCount');
+                this.bestScoreElement = document.getElementById('bestScore');
+                this.historyList = document.getElementById('historyList');
+                
+                // Bind de métodos
+                this.handleGuess = this.handleGuess.bind(this);
+                this.resetGame = this.resetGame.bind(this);
+                
+                // Inicializar eventos
+                this.initEvents();
+                
+                // Mostrar mejor puntuación
+                this.updateBestScore();
+            }
+            
+            generateSecretNumber() {
+                return Math.floor(Math.random() * 100) + 1;
+            }
+            
+            loadBestScore() {
+                const saved = localStorage.getItem('bestScore');
+                return saved ? parseInt(saved) : 0;
+            }
+            
+            saveBestScore() {
+                if (this.bestScore > 0) {
+                    localStorage.setItem('bestScore', this.bestScore.toString());
+                }
+            }
+            
+            updateBestScore() {
+                this.bestScoreElement.textContent = this.bestScore;
+            }
+            
+            initEvents() {
+                this.guessBtn.addEventListener('click', this.handleGuess);
+                this.newGameBtn.addEventListener('click', this.resetGame);
+                
+                // Permitir adivinar con Enter
+                this.guessInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' && !this.gameOver) {
+                        this.handleGuess();
+                    }
+                });
+            }
+            
+            handleGuess() {
+                // Verificar si el juego terminó
+                if (this.gameOver) {
+                    this.showMessage('El juego ha terminado. Inicia uno nuevo.', 'error');
+                    return;
+                }
+                
+                // Obtener y validar el número
+                const guess = parseInt(this.guessInput.value);
+                
+                if (isNaN(guess) || guess < 1 || guess > 100) {
+                    this.showMessage('❌ Por favor, ingresa un número válido entre 1 y 100', 'error');
+                    this.guessInput.value = '';
+                    this.guessInput.focus();
+                    return;
+                }
+                
+                // Incrementar intentos
+                this.attempts++;
+                this.attemptCount.textContent = this.attempts;
+                
+                // Comparar usando if-else
+                let message = '';
+                let messageType = 'hint';
+                let resultText = '';
+                
+                if (guess === this.secretNumber) {
+                    // Número correcto
+                    message = `🎉 ¡Felicidades! Adivinaste el número ${this.secretNumber} en ${this.attempts} intentos.`;
+                    messageType = 'success';
+                    resultText = '¡Correcto! 🎯';
+                    
+                    // Actualizar mejor puntuación
+                    if (this.bestScore === 0 || this.attempts < this.bestScore) {
+                        this.bestScore = this.attempts;
+                        this.saveBestScore();
+                        this.updateBestScore();
+                        message += ' ¡Nuevo récord! 🏆';
+                    }
+                    
+                    this.gameOver = true;
+                    this.guessBtn.disabled = true;
+                    
+                } else if (guess < this.secretNumber) {
+                    // Número muy bajo
+                    message = `📉 El número ${guess} es más bajo que el secreto. ¡Sigue intentando!`;
+                    resultText = 'Más bajo ⬇️';
+                } else {
+                    // Número muy alto
+                    message = `📈 El número ${guess} es más alto que el secreto. ¡Sigue intentando!`;
+                    resultText = 'Más alto ⬆️';
+                }
+                
+                // Agregar al historial
+                this.addToHistory(guess, resultText);
+                
+                // Mostrar mensaje
+                this.showMessage(message, messageType);
+                
+                // Limpiar input
+                this.guessInput.value = '';
+                this.guessInput.focus();
+            }
+            
+            showMessage(text, type) {
+                this.messageBox.textContent = text;
+                this.messageBox.className = `message ${type}`;
+            }
+            
+            addToHistory(guess, result) {
+                this.attemptsHistory.unshift({ guess, result });
+                
+                // Limitar historial a 10 elementos
+                if (this.attemptsHistory.length > 10) {
+                    this.attemptsHistory.pop();
+                }
+                
+                this.renderHistory();
+            }
+            
+            renderHistory() {
+                if (this.attemptsHistory.length === 0) {
+                    this.historyList.innerHTML = '<div class="history-item">No hay intentos aún</div>';
+                    return;
+                }
+                
+                const historyHTML = this.attemptsHistory.map(item => `
+                    <div class="history-item">
+                        <span class="history-number">#${item.guess}</span>
+                        <span class="history-result">${item.result}</span>
+                    </div>
+                `).join('');
+                
+                this.historyList.innerHTML = historyHTML;
+            }
+            
+            resetGame() {
+                // Reiniciar el juego
+                this.secretNumber = this.generateSecretNumber();
+                this.attempts = 0;
+                this.gameOver = false;
+                this.attemptsHistory = [];
+                
+                // Actualizar UI
+                this.attemptCount.textContent = '0';
+                this.guessBtn.disabled = false;
+                this.guessInput.value = '';
+                this.guessInput.focus();
+                
+                this.showMessage('🎮 Nuevo juego iniciado! Adivina el número entre 1 y 100', 'hint');
+                this.renderHistory();
+                
+                console.log('Número secreto (debug):', this.secretNumber); // Solo para desarrollo
+            }
+        }
+
+        // Inicializar el juego cuando la página cargue
+        document.addEventListener('DOMContentLoaded', () => {
+            new AdivinaElNumero();
+        });
+    </script>
+</body>
+</html>
